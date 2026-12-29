@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "cinematic-scroll": {
+      "commit": "e967ba4467e09164f3c89ce9568606fd0013c628",
+      "computedHash": "f4bb0172f4b4c2305aec62553f2651f40d214e207be66a8a92571c10061cbf9b",
+      "skillPath": "skills/cinematic-scroll/SKILL.md",
+      "source": "MustBeSimo/web-design-studio",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "no-ai-design-slop": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",
+      "skillPath": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

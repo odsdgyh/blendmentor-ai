@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --bg-viewport: #17191b;
+  --bg-panel: #202327;
+  --bg-elevated: #2a2e33;
+  --bg-input: #141618;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent-blender: #e87d2e;
+  --accent-blender-hover: #f28e42;
+  --accent-axis-z: #4d88c4;
+  --accent-axis-y: #7aa846;
+  --accent-axis-x: #d6554e;
+  --text-primary: #f1f3f5;
+  --text-secondary: #a7aeb8;
+  --text-muted: #767e89;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-viewport);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-viewport);
+    color: var(--text-primary);
+    font-family: var(--font-ibm-plex), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(232, 125, 46, 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blender);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.font-mono-key {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* Tactile Blender viewport grid background */
+.viewport-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Blender physical keycap badge */
+.keycap {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.32rem 0.5rem;
+  border-radius: 0.35rem;
+  background: #2b3036;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  color: #f1f3f5;
+  white-space: nowrap;
+}
+
+/* Pressable control feedback — GPU transform only */
+.btn-press {
+  transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Markdown prose inside lessons and AI tutor */
+.lesson-prose {
+  color: var(--text-secondary);
+  line-height: 1.72;
+  max-width: 72ch;
+}
+.lesson-prose h2 {
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.02em;
+}
+.lesson-prose h3 {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+.lesson-prose p {
+  margin-bottom: 0.85rem;
+}
+.lesson-prose ul, .lesson-prose ol {
+  margin-bottom: 0.9rem;
+  padding-left: 1.25rem;
+}
+.lesson-prose ul {
+  list-style-type: disc;
+}
+.lesson-prose ol {
+  list-style-type: decimal;
+}
+.lesson-prose li {
+  margin-bottom: 0.35rem;
+}
+.lesson-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.lesson-prose code {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.84em;
+  background: #2b3036;
+  color: #f4a261;
+  padding: 0.14rem 0.4rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-press {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .btn-press:active {
+    transform: none;
+  }
+}

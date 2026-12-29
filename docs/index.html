@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlendMentor AI — Персональный AI-наставник по Blender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #17191b;
+        --panel: #202327;
+        --elevated: #262a2f;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #e87d2e;
+        --accent-hover: #f28e42;
+        --blue: #4d88c4;
+        --green: #9ccc65;
+        --text: #f1f3f5;
+        --muted: #a7aeb8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+        background-size: 48px 48px;
+        color: var(--text);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(232, 125, 46, 0.16);
+        border: 1px solid rgba(232, 125, 46, 0.4);
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+      }
+      h1, h2, h3 {
+        font-family: "Manrope", sans-serif;
+        margin: 0;
+      }
+      .hero {
+        padding: 56px 0 40px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 18ch;
+      }
+      .lead {
+        margin: 18px 0 0;
+        max-width: 58ch;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #141618;
+      }
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .btn-ghost {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .btn-ghost:hover {
+        background: var(--elevated);
+      }
+      .note {
+        margin-top: 20px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: rgba(77, 136, 196, 0.1);
+        border: 1px solid rgba(77, 136, 196, 0.3);
+        color: #c7d9ec;
+        font-size: 0.86rem;
+      }
+      .panel {
+        margin-top: 28px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .panel-head {
+        padding: 12px 18px;
+        background: var(--elevated);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: #d8dee6;
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 12px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+      }
+      .tag-free {
+        color: var(--green);
+      }
+      .tag-pro {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: #838b96;
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="https://blendmentor-ai.vercel.app">
+          <span class="brand-mark">3D</span>
+          <span>BlendMentor AI</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/odsdgyh/blendmentor-ai">
+          GitHub Repository
+        </a>
+      </header>
+
+      <main class="hero">
+        <h1>Освой Blender с персональным AI-наставником</h1>
+        <p class="lead">
+          Full-stack SaaS на Next.js 15, Three.js, Prisma, Neon Postgres, Gemini API и Dodo Payments.
+          Эта страница размещена на GitHub Pages и ведёт на работающий продакшн-сервер с базой данных и AI-тьютором.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://blendmentor-ai.vercel.app">
+            Открыть BlendMentor AI (Live)
+          </a>
+          <a class="btn btn-ghost" href="https://blendmentor-ai.vercel.app/login">
+            Войти в кабинет / админку
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/odsdgyh/blendmentor-ai">
+            Исходный код
+          </a>
+        </div>
+
+        <div class="note">
+          Динамический бэкенд (API routes, Prisma + Neon Postgres, авторизация, AI-чат и вебхуки Dodo Payments) работает на
+          <strong>Vercel</strong> по адресу
+          <a href="https://blendmentor-ai.vercel.app" style="color: #e87d2e;">blendmentor-ai.vercel.app</a>.
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">Программа обучения: Free (поверхностно) vs Pro (углублённо)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Этап</th>
+                <th>Тариф Free</th>
+                <th>Тариф Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Интерфейс и основы</td>
+                <td class="tag-free">Базовая навигация, трансформации, Edit Mode</td>
+                <td class="tag-pro">Полный доступ + практические советы</td>
+              </tr>
+              <tr>
+                <td>2. Полигональное моделирование</td>
+                <td class="tag-free">1–2 функции (<span class="mono">E</span>, <span class="mono">Ctrl+R</span>)</td>
+                <td class="tag-pro"><span class="mono">Alt+E</span> (все режимы), Bevel, топология, модификаторы</td>
+              </tr>
+              <tr>
+                <td>3. Материалы</td>
+                <td class="tag-free">Базовый <span class="mono">Principled BSDF</span></td>
+                <td class="tag-pro">Связки нод, логика работы, UV-развёртка</td>
+              </tr>
+              <tr>
+                <td>4. Скульптинг</td>
+                <td class="tag-free">Обзор направления (что это и где используется)</td>
+                <td class="tag-pro">Кисти, Voxel Remesh, Dyntopo, ретопология</td>
+              </tr>
+              <tr>
+                <td>5. Geo Nodes, симуляции и рендер</td>
+                <td style="color: #7c8591;">Недоступно</td>
+                <td class="tag-pro">Geometry Nodes, Cloth/Mantaflow, Eevee vs Cycles, 27 Pro-квизов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer>
+        <span>BlendMentor AI · Next.js 15 + Neon Postgres + Vercel</span>
+        <span>
+          <a href="https://blendmentor-ai.vercel.app">Live App</a> ·
+          <a href="https://github.com/odsdgyh/blendmentor-ai">GitHub</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

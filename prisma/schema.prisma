@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  free
+  pro
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum SubscriptionStatus {
+  active
+  cancelled
+  past_due
+  demo
+}
+
+enum ProgressStatus {
+  not_started
+  in_progress
+  completed
+}
+
+enum MessageRole {
+  user
+  assistant
+}
+
+enum SubmissionStatus {
+  pending
+  reviewed
+}
+
+model User {
+  id                    String         @id @default(cuid())
+  email                 String         @unique
+  name                  String?
+  passwordHash          String         @map("password_hash")
+  role                  Role           @default(user)
+  timezone              String         @default("UTC")
+  plan                  Plan           @default(free)
+  dailySecondsRemaining Int            @default(1200) @map("daily_seconds_remaining")
+  lastResetAt           DateTime       @default(now()) @map("last_reset_at")
+  createdAt             DateTime       @default(now()) @map("created_at")
+
+  subscriptions Subscription[]
+  progress      UserProgress[]
+  submissions   Submission[]
+  chatMessages  ChatMessage[]
+
+  @@map("users")
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String             @map("user_id")
+  dodoCustomerId     String?            @map("dodo_customer_id")
+  dodoSubscriptionId String?            @unique @map("dodo_subscription_id")
+  status             SubscriptionStatus @default(demo)
+  currentPeriodEnd   DateTime?          @map("current_period_end")
+  createdAt          DateTime           @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+model Module {
+  id           String   @id @default(cuid())
+  orderIndex   Int      @map("order_index")
+  title        String
+  description  String
+  requiredPlan Plan     @default(free) @map("required_plan")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  lessons Lesson[]
+
+  @@unique([orderIndex])
+  @@map("modules")
+}
+
+model Lesson {
+  id             String   @id @default(cuid())
+  moduleId       String   @map("module_id")
+  orderIndex     Int      @map("order_index")
+  title          String
+  summary        String   @default("")
+  contentMd      String   @map("content_md")
+  homeworkPrompt String   @default("") @map("homework_prompt")
+  quizJson       String   @default("[]") @map("quiz_json")
+  hotkeysJson    String   @default("[]") @map("hotkeys_json")
+  blenderVersion String   @default("Blender 4.3") @map("blender_version")
+  isFreePreview  Boolean  @default(false) @map("is_free_preview")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  module       Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress     UserProgress[]
+  submissions  Submission[]
+  chatMessages ChatMessage[]
+
+  @@unique([moduleId, orderIndex])
+  @@map("lessons")
+}
+
+model UserProgress {
+  id          String         @id @default(cuid())
+  userId      String         @map("user_id")
+  lessonId    String         @map("lesson_id")
+  status      ProgressStatus @default(not_started)
+  quizScore   Int?           @map("quiz_score")
+  completedAt DateTime?      @map("completed_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("user_progress")
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  userId       String           @map("user_id")
+  lessonId     String           @map("lesson_id")
+  fileUrl      String           @map("file_url")
+  userComment  String           @default("") @map("user_comment")
+  aiFeedbackMd String           @default("") @map("ai_feedback_md")
+  score        Int?
+  status       SubmissionStatus @default(pending)
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([lessonId])
+  @@map("submissions")
+}
+
+model ChatMessage {
+  id         String      @id @default(cuid())
+  userId     String      @map("user_id")
+  lessonId   String      @map("lesson_id")
+  role       MessageRole
+  content    String
+  tokensUsed Int         @default(0) @map("tokens_used")
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId])
+  @@map("chat_messages")
+}
+
+model WebhookEvent {
+  id        String   @id @default(cuid())
+  provider  String   @default("dodo")
+  eventType String   @map("event_type")
+  payload   String
+  status    String   @default("processed")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("webhook_events")
+}
